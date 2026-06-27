@@ -1,0 +1,23 @@
+# Caddy reverse proxy = the HTTPS edge in front of the plumber R container.
+#
+# Auto-HTTPS behaviour (Caddy decides from the site address):
+#   - localhost / *.localhost / IP  -> internal self-signed CA (local dev)
+#   - a real public domain          -> Let's Encrypt certificate (production)
+#
+# Override the hostname/email through env vars in docker-compose (.env):
+#   R_SERVICE_DOMAIN=r.example.com
+#   ACME_EMAIL=ops@example.com
+
+{
+	email {$ACME_EMAIL}
+}
+
+{$R_SERVICE_DOMAIN:localhost} {
+	encode gzip
+
+	# Terminate TLS here, forward plain HTTP to the R container on the internal network.
+	reverse_proxy r-service:8787 {
+		health_uri /health
+		health_interval 30s
+	}
+}

@@ -1,0 +1,14 @@
+.git
+.gitignore
+*.Rproj
+.Rproj.user
+.Rhistory
+.RData
+Dockerfile
+docker-compose.yml
+.dockerignore
+.env
+.env.*
+*.md
+caddy_data/
+caddy_config/
